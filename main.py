@@ -7,6 +7,8 @@ from holdings import HoldingsTracker
 from portfolio import PortfolioSummary
 from fifo import FIFOEngine
 from report import generate_fifo_report
+from csv_report import generate_csv_report
+from pdf_report import generate_pdf_report
 
 
 def main():
@@ -177,65 +179,44 @@ def main():
 
     fifo = FIFOEngine()
 
+
     results = fifo.process(
         transactions
     )
+
+    print("Results Start --->")
+    print(results[0])
+    print("Results End--->")
 
     generate_fifo_report(
         results,
         "output/steuerreport_2025.txt"
     )
 
-
-    print()
-    print(
-        "FIFO Results"
-    )
-    print(
-        "============"
+    generate_csv_report(
+        results,
+        "output/steuerreport_2025.csv"
     )
 
-
-    for result in results[:10]:
-
-        print()
-
-        print(
-            "Security:",
-            result["isin"]
-        )
-
-        print(
-            "Date:",
-            result["date"]
-        )
-
-        print(
-            "Shares:",
-            result["shares"]
-        )
-
-        print(
-            "Proceeds:",
-            result["proceeds"]
-        )
-
-        print(
-            "Cost:",
-            result["cost"]
-        )
-
-        print(
-            "Gain/Loss:",
-            result["gain"]
-        )
-
+    generate_pdf_report(
+        results,
+        "output/steuerreport_2025.pdf"
+    )
 
     logger.info(
         "Finished successfully"
     )
 
-
+    print()
+    print("==========================================")
+    print("Trading212 Steuerreport completed")
+    print("==========================================")
+    print()
+    print("Generated files:")
+    print("  ✓ output/steuerreport_2025.txt")
+    print("  ✓ output/steuerreport_2025.csv")
+    print("  ✓ output/steuerreport_2025.pdf")
+    print()
 
 if __name__ == "__main__":
 

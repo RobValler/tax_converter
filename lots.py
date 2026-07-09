@@ -9,47 +9,68 @@ class Lot:
         date,
         shares,
         total_cost,
-        currency
+        currency,
+        name="",
+        ticker=""
     ):
 
         self.isin = isin
         self.date = date
-        self.shares = shares
+
+        self.name = name
+        self.ticker = ticker
+
+        self.original_shares = shares
         self.remaining = shares
+
         self.total_cost = total_cost
+        self.remaining_cost = total_cost
+
         self.currency = currency
 
+    def consume(self, shares):
+
+        if shares > self.remaining:
+
+            raise ValueError(
+                "Attempt to consume more shares than remain."
+            )
+
+        if self.remaining == 0:
+
+            raise ValueError(
+                "Lot already fully consumed."
+            )
+
+        cost = (
+            self.remaining_cost
+            * shares
+            / self.remaining
+        )
+
+        self.remaining -= shares
+
+        self.remaining_cost -= cost
+
+        return cost
 
     @property
     def cost_per_share(self):
 
-        if self.shares == 0:
+        if self.original_shares == 0:
+
             return Decimal("0")
 
         return (
             self.total_cost
-            /
-            self.shares
+            / self.original_shares
         )
 
+    def __repr__(self):
 
-    def consume(self, amount):
-
-        if amount > self.remaining:
-
-            raise ValueError(
-                "Cannot consume more shares than available"
-            )
-
-
-        cost = (
-            amount
-            *
-            self.cost_per_share
+        return (
+            f"Lot("
+            f"{self.isin}, "
+            f"{self.name}, "
+            f"{self.remaining}/{self.original_shares})"
         )
-
-
-        self.remaining -= amount
-
-
-        return cost
