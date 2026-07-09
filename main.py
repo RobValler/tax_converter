@@ -6,10 +6,11 @@ from validator import validate
 from holdings import HoldingsTracker
 from portfolio import PortfolioSummary
 from fifo import FIFOEngine
-from report import generate_fifo_report
+from text_report import generate_fifo_report
 from csv_report import generate_csv_report
 from pdf_report import generate_pdf_report
 
+VERSION = "1.0.0"
 
 def main():
 
@@ -19,6 +20,9 @@ def main():
         "Starting Trading212 Steuerreport v0.2.0"
     )
 
+    logger.info(
+        f"Starting Trading212 Steuerreport v{VERSION}"
+    )
 
     # --------------------------------
     # Load Trading 212 CSV
@@ -190,17 +194,17 @@ def main():
 
     generate_fifo_report(
         results,
-        "output/steuerreport_2025.txt"
+        "output/Trading212_FIFO_Capital_Gains_2025.txt"
     )
 
     generate_csv_report(
         results,
-        "output/steuerreport_2025.csv"
+        "output/Trading212_FIFO_Capital_Gains_2025.csv"
     )
 
     generate_pdf_report(
         results,
-        "output/steuerreport_2025.pdf"
+        "output/Trading212_FIFO_Capital_Gains_2025.pdf"
     )
 
     logger.info(
